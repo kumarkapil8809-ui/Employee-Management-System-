@@ -8,23 +8,17 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Home Route
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch((err) => console.log(err));
+
+app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/employees", require("./routes/employeeRoutes"));
+
 app.get("/", (req, res) => {
-  res.json({
-    message: "Employee Management System API is running!"
-  });
+  res.send("Employee Management System API Running");
 });
 
-// Database Connection
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("MongoDB Connected Successfully");
-  })
-  .catch((error) => {
-    console.log("MongoDB Error:", error.message);
-  });
-
-// Server
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
